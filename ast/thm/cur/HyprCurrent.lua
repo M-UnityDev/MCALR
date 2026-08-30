@@ -1,0 +1,6 @@
+Background = "rgb(160000)"
+Background2 = "rgb(190000)"
+Background3 = "rgb(0a0000)"
+Background4 = "rgb(320000)"
+Foreground = "rgb(ff0000)"
+Wallpaper = os.getenv("XDG_DATA_HOME") .. "/MCALR/spr/WallRed.png"

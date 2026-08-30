@@ -1,0 +1,6 @@
+telegram = "AyuGram"
+browser = "zen-browser"
+terminal = "kitty"
+filemanager = "kitty --hold spf"
+grim = "grim -g \"$(slurp -d -w4)\" - | wl-copy"
+hyprpicker = "hyprpicker -n -a -z -q"
