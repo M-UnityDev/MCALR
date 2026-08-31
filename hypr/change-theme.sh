@@ -28,31 +28,33 @@ POSITIONAL_ARGS=()
 	esac
 set -- "${POSITIONAL_ARGS[@]}"
 
-KittyConfig="$XDG_DATA_HOME/MCALR/thm/Kitty$ColorName.conf"
-ColorConfig="$XDG_DATA_HOME/MCALR/thm/Color$ColorName.css"
-RofiConfig="$XDG_DATA_HOME/MCALR/thm/Rofi$ColorName.rasi"
-MakoConfig="$XDG_DATA_HOME/MCALR/thm/Mako$ColorName"
-HyprPaperConfig="$XDG_DATA_HOME/MCALR/thm/HyprPaper$ColorName.conf"
-HyprConfig="$XDG_DATA_HOME/MCALR/thm/Hypr$ColorName.lua"
-HyprLockConfig="$XDG_DATA_HOME/MCALR/thm/HyprLock$ColorName.conf"
-HyprCursorConfig="$XDG_DATA_HOME/MCALR/thm/HyprCursor$ColorName.lua"
-CursorTheme="Bibata-Original-$ColorName"
-Wall="$XDG_DATA_HOME/MCALR/spr/Wall$ColorName.png"
-Logo="$XDG_DATA_HOME/MCALR/spr/Logo$ColorName.png"
-
-ln -sf $HyprPaperConfig $XDG_CONFIG_HOME/.config/hypr/hyprpaper.conf
-ln -sf $HyprConfig $XDG_DATA_HOME/MCALR/thm/cur/HyprCurrent.lua
-ln -sf $HyprLockConfig $XDG_DATA_HOME/MCALR/thm/cur/HyprLockCurrent.conf
-ln -sf $HyprCursorConfig $XDG_DATA_HOME/MCALR/thm/cur/HyprCursorCurrent.lua
-hyprctl setcursor $CursorTheme 24 > /dev/null
-hyprctl hyprpaper wallpaper ,$Wall > /dev/null
 killall openrgb
 openrgb --noautoconnect --color $RGBColor &
-ln -sf $Logo $XDG_DATA_HOME/MCALR/spr/cur/LogoCurrent.png
-ln -sf $KittyConfig $XDG_DATA_HOME/MCALR/thm/cur/KittyCurrent.conf
-ln -sf $ColorConfig $XDG_DATA_HOME/MCALR/thm/cur/ColorCurrent.css
-ln -f $RofiConfig $XDG_DATA_HOME/MCALR/thm/cur/RofiCurrent.rasinc
-ln -f $MakoConfig $XDG_DATA_HOME/MCALR/thm/cur/MakoCurrent
+
+KittyConfig="/thm/Kitty$ColorName.conf"
+ColorConfig="/thm/Color$ColorName.css"
+RofiConfig="/thm/Rofi$ColorName.rasi"
+MakoConfig="/thm/Mako$ColorName"
+HyprPaperConfig="/thm/HyprPaper$ColorName.conf"
+HyprConfig="/thm/Hypr$ColorName.lua"
+HyprLockConfig="/thm/HyprLock$ColorName.conf"
+HyprCursorConfig="/thm/HyprCursor$ColorName.lua"
+CursorTheme="Bibata-Original-$ColorName"
+Wall="/spr/Wall$ColorName.png"
+Logo="/spr/Logo$ColorName.png"
+
+MCALRDirectory=$XDG_DATA_HOME/MCALR
+ln -sf $MCALRDirectory/$HyprPaperConfig $XDG_CONFIG_HOME/hypr/hyprpaper.conf
+ln -sf $MCALRDirectory/$HyprConfig $MCALRDirectory/thm/cur/HyprCurrent.lua
+ln -sf $MCALRDirectory/$HyprLockConfig $MCALRDirectory/thm/cur/HyprLockCurrent.conf
+ln -sf $MCALRDirectory/$HyprCursorConfig $MCALRDirectory/thm/cur/HyprCursorCurrent.lua
+hyprctl setcursor $CursorTheme 24 > /dev/null
+hyprctl hyprpaper wallpaper ,$MCALRDirectory/$Wall > /dev/null
+ln -sf $MCALRDirectory/$Logo $MCALRDirectory/spr/cur/LogoCurrent.png
+ln -sf $MCALRDirectory/$KittyConfig $MCALRDirectory/thm/cur/KittyCurrent.conf
+ln -sf $MCALRDirectory/$ColorConfig $MCALRDirectory/thm/cur/ColorCurrent.css
+ln -sf $MCALRDirectory/$RofiConfig $MCALRDirectory/thm/cur/RofiCurrent.rasinc
+ln -sf $MCALRDirectory/$MakoConfig $MCALRDirectory/thm/cur/MakoCurrent
 killall waybar
 killall mako
 notify-send $ColorName
