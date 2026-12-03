@@ -28,8 +28,8 @@ POSITIONAL_ARGS=()
 	esac
 set -- "${POSITIONAL_ARGS[@]}"
 
-killall openrgb
-openrgb --noautoconnect --color $RGBColor &
+#killall openrgb
+openrgb --color $RGBColor &
 
 KittyConfig="/thm/Kitty$ColorName.conf"
 ColorConfig="/thm/Color$ColorName.css"

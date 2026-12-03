@@ -93,7 +93,7 @@
 	},
     "wireplumber": {
 		"format": " {volume}%",
-        "on-click": "kitty --hold --title wpctl wpctl status"
+        "on-click": "kitty --title wiremix wiremix"
     }
 
 }

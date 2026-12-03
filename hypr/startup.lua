@@ -4,6 +4,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("waybar & mako")
+	hl.exec_cmd("openrgb --server &")
     hl.exec_cmd(terminal)
 end)
 
