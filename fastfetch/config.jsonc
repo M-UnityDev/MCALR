@@ -3,8 +3,8 @@
 	"logo": {
    		"source": "$XDG_DATA_HOME/MCALR/spr/cur/LogoCurrent.png",
 		"padding": {
-   			"top": 1,                                                
-        	"left": 4                                   
+   			"top": 1,
+        	"left": 4
 		}
 	},
   	"modules": [
@@ -26,11 +26,6 @@
     	"disk",
     	"localip",
     	"battery",
-    	"poweradapter",
-    	"break",
-		"break",
-		"break",
-		"break",
-    	"colors"
+    	"poweradapter"
   	]
 }
